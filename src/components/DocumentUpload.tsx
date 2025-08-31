@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import CanvasBackground from './CanvasBackground'
 import FloatingDocumentPanel from './FloatingDocumentPanel'
 import FloatingUploadPanel from './FloatingUploadPanel'
+import CanvasArea from './CanvasArea'
 
 interface Document {
   id: string
@@ -32,6 +33,7 @@ export default function DocumentUpload() {
   const [uploading, setUploading] = useState(false)
   const [documents, setDocuments] = useState<Document[]>([])
   const [error, setError] = useState<string>('')
+  const [selectedDocument, setSelectedDocument] = useState<Document | null>(null)
 
   // Load documents on component mount
   useEffect(() => {
@@ -90,8 +92,13 @@ export default function DocumentUpload() {
       {/* Floating Document Panel (Left) */}
       <FloatingDocumentPanel
         documents={documents}
+        selectedDocument={selectedDocument}
         onRefresh={loadDocuments}
+        onSelectDocument={setSelectedDocument}
       />
+
+      {/* Canvas Area (Center) */}
+      <CanvasArea selectedDocument={selectedDocument} />
 
       {/* Floating Upload Panel (Right) */}
       <FloatingUploadPanel

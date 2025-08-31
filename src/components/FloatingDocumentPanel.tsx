@@ -27,12 +27,16 @@ interface Document {
 
 interface FloatingDocumentPanelProps {
   documents: Document[]
+  selectedDocument?: Document | null
   onRefresh: () => void
+  onSelectDocument: (doc: Document | null) => void
 }
 
 export default function FloatingDocumentPanel({ 
   documents, 
-  onRefresh
+  selectedDocument,
+  onRefresh,
+  onSelectDocument
 }: FloatingDocumentPanelProps) {
   const [isCollapsed, setIsCollapsed] = useState(false)
 
@@ -47,6 +51,15 @@ export default function FloatingDocumentPanel({
           </span>
         </h2>
         <div className="flex items-center space-x-2">
+          {selectedDocument && (
+            <button
+              onClick={() => onSelectDocument(null)}
+              className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
+              title="Clear selection"
+            >
+              ❌
+            </button>
+          )}
           <button
             onClick={onRefresh}
             className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded"
@@ -77,7 +90,12 @@ export default function FloatingDocumentPanel({
             documents.map((doc, index) => (
               <div
                 key={doc.id || index}
-                className="bg-white rounded-lg border border-gray-200 p-3 hover:shadow-md transition-all duration-200 hover:border-blue-300"
+                onClick={() => onSelectDocument(doc)}
+                className={`bg-white rounded-lg border p-3 transition-all duration-200 cursor-pointer ${
+                  selectedDocument?.id === doc.id
+                    ? 'border-blue-500 shadow-md bg-blue-50/50'
+                    : 'border-gray-200 hover:shadow-md hover:border-blue-300'
+                }`}
               >
                 {/* Document Header */}
                 <div className="flex items-start justify-between mb-2">
